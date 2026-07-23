@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anexo VI — Feria de las Ciencias y apertura al exterior · IA en primarIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark-blue:#0d2244;--mid-blue:#1a3a6e;--blue:#2563c0;--amber:#f59e0b;--amber-light:#fbbf24;--bg-light:#f0f4f8;--text-dark:#1a1a2e;--text-light:#e2e8f0;--white:#fff;--gray-100:#f7fafc;--gray-200:#edf2f7;--gray-300:#e2e8f0;--gray-500:#a0aec0;--gray-600:#718096;--red-500:#e53e3e;--green-600:#2f855a;--green-50:#f0fff4;--orange-50:#fffaf0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--bg-light);color:var(--text-dark);min-height:100vh}
+.screen{display:none;min-height:100vh}.screen.active{display:flex;flex-direction:column}
+.portada{background:linear-gradient(135deg,var(--dark-blue) 0%,var(--mid-blue) 60%,var(--blue) 100%);color:var(--text-light);justify-content:center;align-items:center;text-align:center;padding:2rem}
+.portada-emoji{font-size:3rem;margin-bottom:1rem}
+.portada h1{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;color:var(--amber);margin-bottom:.3rem}
+.portada h2{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:500;color:var(--text-light);margin-bottom:.3rem}
+.portada .subtitle{font-size:1rem;color:var(--gray-500);margin-bottom:2rem}
+.portada .version-badge{display:inline-block;background:rgba(245,158,11,.15);border:1px solid var(--amber);color:var(--amber-light);padding:.3rem 1rem;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:2rem}
+.portada .enter-btn{display:inline-block;background:var(--amber);color:var(--dark-blue);font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:700;padding:.8rem 2.5rem;border:none;border-radius:8px;cursor:pointer;transition:background .2s}
+.portada .enter-btn:hover{background:var(--amber-light)}
+.top-nav{background:var(--dark-blue);padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:100}
+.nav-btn{background:rgba(255,255,255,.1);color:var(--text-light);border:none;padding:.4rem .8rem;border-radius:6px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:600;transition:background .2s}
+.nav-btn:hover{background:rgba(245,158,11,.3)}
+.nav-btn.home{background:var(--amber);color:var(--dark-blue);font-size:1rem}
+.nav-btn.home:hover{background:var(--amber-light)}
+.nav-title{font-family:'Baloo 2',cursive;color:var(--amber);font-size:1rem;font-weight:700;flex:1;text-align:center}
+.content{flex:1;padding:1.5rem;max-width:1000px;margin:0 auto;width:100%}
+.section-title{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--dark-blue);margin-bottom:.5rem}
+.section-subtitle{font-size:.95rem;color:var(--gray-600);margin-bottom:1.5rem;line-height:1.6}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+.menu-card{background:var(--white);border-radius:10px;padding:1.2rem;cursor:pointer;border:2px solid var(--gray-200);transition:all .2s;display:flex;align-items:flex-start;gap:.8rem}
+.menu-card:hover{border-color:var(--amber);box-shadow:0 4px 12px rgba(13,34,68,.1);transform:translateY(-2px)}
+.menu-card .card-icon{font-size:1.8rem;flex-shrink:0}
+.menu-card .card-content h3{font-family:'Baloo 2',cursive;font-size:1.05rem;font-weight:700;color:var(--dark-blue);margin-bottom:.2rem}
+.menu-card .card-content p{font-size:.85rem;color:var(--gray-600);line-height:1.4}
+.block{background:var(--white);border:1px solid var(--gray-300);border-radius:8px;padding:1.2rem;margin-bottom:1rem}
+.block h3{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:700;color:var(--dark-blue);margin-bottom:.5rem}
+.block p,.block li{font-size:.88rem;line-height:1.6;margin-bottom:.4rem}
+.block ul{padding-left:1.2rem;margin:.5rem 0}
+.teacher-note{background:#fffbeb;border:2px solid var(--amber);border-radius:8px;padding:1rem;margin:1rem 0}
+.teacher-note .note-header{font-family:'Baloo 2',cursive;font-weight:700;color:var(--dark-blue);font-size:.95rem;margin-bottom:.4rem}
+.teacher-note p,.teacher-note li{font-size:.85rem;line-height:1.5}
+.teacher-note ul{padding-left:1.2rem;margin-top:.3rem}
+.info-bar{background:#ebf8ff;border:1px solid var(--blue);border-radius:8px;padding:.8rem 1rem;margin:1rem 0;display:flex;align-items:flex-start;gap:.5rem}
+.info-bar .info-icon{font-size:1.2rem;flex-shrink:0}
+.info-bar .info-text{font-size:.85rem;line-height:1.5}
+.alert-bar{background:#fff5f5;border:1px solid var(--red-500);border-radius:8px;padding:.8rem 1rem;margin:1rem 0;display:flex;align-items:flex-start;gap:.5rem}
+.alert-bar .alert-icon{font-size:1.2rem;flex-shrink:0}
+.alert-bar .alert-text{font-size:.85rem;line-height:1.5}
+.alert-bar .alert-text strong{color:var(--red-500)}
+.deadline-card{background:var(--white);border-left:4px solid var(--red-500);border-radius:0 8px 8px 0;padding:1rem;margin-bottom:.8rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.deadline-card h4{font-family:'Baloo 2',cursive;font-size:.95rem;font-weight:700;color:var(--red-500);margin-bottom:.3rem}
+.deadline-card p{font-size:.85rem;line-height:1.5;color:var(--gray-600)}
+.deadline-card .date{font-weight:700;color:var(--dark-blue)}
+.action-card{background:var(--white);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:1rem;margin-bottom:.8rem;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.action-card h4{font-family:'Baloo 2',cursive;font-size:.95rem;font-weight:700;color:var(--dark-blue);margin-bottom:.3rem}
+.action-card p{font-size:.85rem;line-height:1.5}
+.table-wrapper{overflow-x:auto;margin:1rem 0;border-radius:8px;border:1px solid var(--gray-300)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--white)}
+thead th{background:var(--dark-blue);color:var(--text-light);font-family:'Baloo 2',cursive;font-weight:700;padding:.7rem .6rem;text-align:left;font-size:.8rem}
+tbody td{padding:.6rem;border-bottom:1px solid var(--gray-200);vertical-align:top;line-height:1.4}
+tbody tr:hover{background:var(--gray-100)}
+.resource-link{display:inline-block;background:var(--gray-100);border:1px solid var(--gray-300);border-radius:6px;padding:.4rem .8rem;font-size:.82rem;color:var(--blue);text-decoration:none;margin:.3rem .3rem .3rem 0;transition:all .2s;word-break:break-all}
+.resource-link:hover{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.footer{text-align:center;padding:1rem;font-size:.7rem;color:var(--gray-500);border-top:1px solid var(--gray-200);background:var(--white)}
+.footer-dark{text-align:center;padding:1rem;font-size:.7rem;color:var(--gray-500)}
+@media(max-width:768px){.portada h1{font-size:1.5rem}.content{padding:1rem}.section-title{font-size:1.2rem}}
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="screen active" id="portada">
+<div class="portada">
+<div class="portada-emoji">🔬🎪🌍</div>
+<h1>Anexo VI — Feria de las Ciencias y apertura al exterior</h1>
+<h2>Calendario de gestiones con terceros</h2>
+<p class="subtitle">CEIP San Fernando · Fuente del Rey · Dos Hermanas (Sevilla)<br>Proyecto IA en primarIA · Curso 2026/2027</p>
+<div class="version-badge">📌 Versión 1.0 — Julio 2026 · Documento vivo</div>
+<br>
+<button class="enter-btn" onclick="goTo('menu')">Abrir documento ➜</button>
+</div>
+<div class="footer-dark">© Luis Gómez Peñalver · CEIP San Fernando, Fuente del Rey, Dos Hermanas (Sevilla) · 2026 · Proyecto IA en primarIA · Este material se distribuye bajo licencia CC BY-NC-SA 4.0</div>
+</div>
+
+<!-- MENÚ -->
+<div class="screen" id="menu">
+<div class="top-nav">
+<button class="nav-btn home" onclick="goTo('portada')">🏠</button>
+<span class="nav-title">Anexo VI — Índice</span>
+</div>
+<div class="content">
+<div class="section-title">Contenidos del Anexo</div>
+<p class="section-subtitle">Este anexo no es una lista de ideas: es un calendario de gestiones. Cada propuesta tiene una fecha límite de solicitud que, si se pasa, invalida la acción. Las propuestas están ordenadas por urgencia, no por relevancia.</p>
+<div class="menu-grid">
+<div class="menu-card" onclick="goTo('calendario')">
+<span class="card-icon">📅</span>
+<div class="card-content"><h3>Calendario general</h3><p>Todas las gestiones en orden cronológico.</p></div>
+</div>
+<div class="menu-card" onclick="goTo('feria')">
+<span class="card-icon">🔬</span>
+<div class="card-content"><h3>Feria de la Ciencia de Sevilla</h3><p>Vías de participación, plazos y propuesta de stand.</p></div>
+</div>
+<div class="menu-card" onclick="goTo('diciembre')">
+<span class="card-icon">♿</span>
+<div class="card-content"><h3>3 de diciembre — Asociación externa</h3><p>Demostración de tecnología asistiva.</p></div>
+</div>
+<div class="menu-card" onclick="goTo('scratch')">
+<span class="card-icon">🧩</span>
+<div class="card-content"><h3>Scratch — Experto vía CEP</h3><p>Demostración presencial en el centro.</p></div>
+</div>
+<div class="menu-card" onclick="goTo('lengua')">
+<span class="card-icon">📖</span>
+<div class="card-content"><h3>Lengua — Ted Hughes</h3><p>Actividad interdisciplinar con tutoras.</p></div>
+</div>
+<div class="menu-card" onclick="goTo('podcast')">
+<span class="card-icon">🎙️</span>
+<div class="card-content"><h3>Podcast — Difusión</h3><p>Documentación del proyecto en IA y Educación.</p></div>
+</div>
+</div>
+</div>
+<div class="footer">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · CC BY-NC-SA 4.0</div>
+</div>
+
+<!-- CALENDARIO GENERAL -->
+<div class="screen" id="calendario">
+<div class="top-nav">
+<button class="nav-btn home" onclick="goTo('menu')">🏠</button>
+<button class="nav-btn" onclick="goTo('menu')">← Volver</button>
+<span class="nav-title">Calendario general</span>
+</div>
+<div class="content">
+<div class="section-title">Gestiones ordenadas por fecha límite</div>
+<p class="section-subtitle">Si una fecha pasa sin haberse hecho la gestión, la propuesta correspondiente se pierde para ese curso. Las fechas son estimaciones basadas en convocatorias anteriores; verificar cada año.</p>
+
+<div class="deadline-card">
+<h4>🔴 Septiembre 2026</h4>
+<p><span class="date">1.ª–2.ª semana:</span> Proponer a las tutoras de 5.º y 6.º la actividad interdisciplinar con Lengua Castellana sobre <em>El hombre de hierro</em> (Ted Hughes). Si no se propone antes de que las programaciones de aula se cierren, no habrá hueco.</p>
+</div>
+
+<div class="deadline-card">
+<h4>🔴 Septiembre 2026</h4>
+<p><span class="date">2.ª–3.ª semana:</span> Contactar con el CEP de Sevilla para solicitar un experto en Scratch que visite el centro (vinculado a Programamos). Si se quiere para enero (S18–S19), hay que pedirlo ahora.</p>
+</div>
+
+<div class="deadline-card">
+<h4>🔴 Octubre 2026</h4>
+<p><span class="date">Antes del 17 de octubre (fecha orientativa):</span> Enviar formulario de solicitud a la <strong>Feria de la Ciencia de Sevilla</strong> (vía directa, stand propio). Ver sección «Feria de la Ciencia» para detalles.</p>
+</div>
+
+<div class="deadline-card">
+<h4>🔴 Octubre 2026</h4>
+<p><span class="date">Octubre:</span> Contactar con asociación de diversidad funcional y tecnología asistiva para la demostración del 3 de diciembre. Gestionar permiso con Jefatura de Estudios.</p>
+</div>
+
+<div class="deadline-card">
+<h4>🟡 Marzo 2027</h4>
+<p><span class="date">20 de marzo – 10 de abril (estimación):</span> Solicitar participación en la Feria de la Ciencia por la <strong>vía de la Consejería</strong> (stand compartido de la Dirección General). Ver sección «Feria de la Ciencia».</p>
+</div>
+
+<div class="deadline-card">
+<h4>🟡 Todo el curso</h4>
+<p><span class="date">Sin fecha fija:</span> Documentar la experiencia del proyecto para el podcast IA y Educación. No tiene fecha límite, pero los episodios más valiosos se graban mientras la experiencia está fresca.</p>
+</div>
+
+<div class="alert-bar">
+<span class="alert-icon">⚠️</span>
+<div class="alert-text"><strong>Las tres gestiones de septiembre son las más urgentes.</strong> Si el curso empieza sin haber contactado con el CEP, sin haber propuesto la actividad de Lengua y sin haber enviado la solicitud a la Feria, tres de las seis propuestas de este anexo se pierden.</div>
+</div>
+</div>
+<div class="footer">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · CC BY-NC-SA 4.0</div>
+</div>
+
+<!-- FERIA DE LA CIENCIA -->
+<div class="screen" id="feria">
+<div class="top-nav">
+<button class="nav-btn home" onclick="goTo('menu')">🏠</button>
+<button class="nav-btn" onclick="goTo('menu')">← Volver</button>
+<span class="nav-title">Feria de la Ciencia</span>
+</div>
+<div class="content">
+<div class="section-title">25.ª Feria de la Ciencia de Sevilla (primavera 2027)</div>
+<p class="section-subtitle">La Feria se celebra anualmente en FIBES (Palacio de Congresos y Exposiciones de Sevilla), habitualmente en mayo, durante tres días. Participan centros educativos, universidades, museos, centros de investigación y empresas. El alumnado actúa como divulgador: explica sus proyectos a los visitantes.</p>
+
+<div class="block">
+<h3>Dos vías de participación</h3>
+
+<div class="action-card">
+<h4>Vía 1 — Stand propio (convocatoria directa de la Feria)</h4>
+<p>El centro solicita directamente un stand en la Feria de la Ciencia a través de feriadelaciencia.org. El proyecto es evaluado por el Comité Científico (Departamento de Didáctica de las Ciencias, Universidad de Sevilla). La resolución se comunica a finales de diciembre.</p>
+<p><strong>Plazo estimado de solicitud:</strong> septiembre–octubre 2026 (en la edición 24.ª fue hasta el 17 de octubre de 2025).</p>
+<p><strong>Requisitos:</strong> rellenar el formulario de solicitud con una descripción del proyecto de divulgación. Incluir objetivos, actividades previstas en el stand y perfil del alumnado participante.</p>
+<a class="resource-link" href="https://feriadelaciencia.org/01_FERIACIENCIA/index.php/convocatorias/convocatoria-centros-educativos-andaluces/" target="_blank">📋 feriadelaciencia.org — Convocatoria para centros educativos andaluces</a>
+</div>
+
+<div class="action-card">
+<h4>Vía 2 — Stand de la Consejería (convocatoria de la Dirección General)</h4>
+<p>La Consejería de Desarrollo Educativo y Formación Profesional participa con un stand de la Dirección General de Innovación y Formación del Profesorado. Selecciona un máximo de 18 centros para exponer proyectos vinculados al Programa CIMA y/o Investiga y Descubre.</p>
+<p><strong>Plazo estimado de solicitud:</strong> marzo–abril 2027 (en la edición 24.ª fue del 20 de marzo al 10 de abril de 2026).</p>
+<p><strong>Ventaja:</strong> no se gestiona la logística del stand (mesas, electricidad); solo el contenido. <strong>Inconveniente:</strong> solo 18 plazas y el proyecto debe estar vinculado a un programa oficial.</p>
+<a class="resource-link" href="https://www.juntadeandalucia.es/educacion/eaprendizaje/feria-de-la-ciencia/" target="_blank">📋 eAprendizaje — Convocatoria stand Consejería</a>
+</div>
+</div>
+
+<div class="teacher-note">
+<div class="note-header">💡 Nota docente — Recomendación</div>
+<p>La vía 1 (stand propio) es más segura porque no depende de la selección de la Consejería y da más control sobre el contenido. Además, el plazo de solicitud es en octubre, lo que permite planificar con todo el curso por delante. Se recomienda solicitar por la vía 1 en octubre y, si no se obtiene, intentar la vía 2 en marzo como segunda oportunidad.</p>
+</div>
+
+<div class="block">
+<h3>Propuesta de stand — «Cómo aprende una máquina»</h3>
+<p>Un stand con tres actividades simultáneas. El alumnado de 5.º y 6.º actúa como divulgador: explica las actividades a los visitantes. Se necesitan al menos tres adultos coordinando y rotación de alumnado-guía.</p>
+
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Actividad</th><th>Qué hace el visitante</th><th>Concepto que se aprende</th><th>Material necesario</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>1. Juego de cartas: entrena tu modelo</strong></td>
+<td>Juega con las tarjetas del proyecto (S11) siguiendo las reglas del juego de aprendizaje automático. El alumnado guía la partida.</td>
+<td>Qué es un algoritmo. Cómo se entrena un modelo con datos. Por qué los datos importan.</td>
+<td>Tarjetas plastificadas del proyecto (ya producidas). Instrucciones impresas en A3.</td>
+</tr>
+<tr>
+<td><strong>2. Teachable Machine en vivo</strong></td>
+<td>Entrena un clasificador de imágenes con objetos que traigan los visitantes (llaves, bolígrafos, móviles). Ve cómo el modelo acierta y falla en tiempo real.</td>
+<td>Entrenamiento con datos reales. Error del modelo. Sesgo por datos insuficientes.</td>
+<td>1 portátil con conexión, Teachable Machine abierto. Objetos variados en la mesa.</td>
+</tr>
+<tr>
+<td><strong>3. El bot que sabe y el bot que no sabe</strong></td>
+<td>El visitante hace preguntas a dos chatbots (School.ai): uno tiene los datos del tema y otro no. Debe adivinar cuál es cuál.</td>
+<td>Importancia de los datos de entrenamiento. Un chatbot no «sabe»: tiene o no tiene la información.</td>
+<td>1 portátil con conexión y School.ai. 2 chatbots preparados (uno con datos, otro vacío). Sin datos personales del visitante.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="alert-bar">
+<span class="alert-icon">⚠️</span>
+<div class="alert-text"><strong>Teachable Machine necesita conexión estable.</strong> FIBES tiene WiFi, pero con centenares de dispositivos simultáneos puede ser lenta. Prever un modelo preentrenado descargado como plan B, o utilizar la conexión de datos de un móvil como punto de acceso.</div>
+</div>
+</div>
+<div class="footer">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · CC BY-NC-SA 4.0</div>
+</div>
+
+<!-- 3 DE DICIEMBRE -->
+<div class="screen" id="diciembre">
+<div class="top-nav">
+<button class="nav-btn home" onclick="goTo('menu')">🏠</button>
+<button class="nav-btn" onclick="goTo('menu')">← Volver</button>
+<span class="nav-title">3 de diciembre</span>
+</div>
+<div class="content">
+<div class="section-title">Día Internacional de las Personas con Discapacidad</div>
+<p class="section-subtitle">La sesión S23 (IA e inclusión: ayudar sin sustituir) puede anticiparse al 3 de diciembre para vincularla con esta efeméride. La propuesta es invitar a una asociación externa que haga una demostración en vivo de tecnologías de apoyo.</p>
+
+<div class="block">
+<h3>Qué se necesita</h3>
+<ul>
+<li><strong>Una asociación</strong> que trabaje con personas con diversidad funcional y que utilice tecnología asistiva (comunicadores SAAC, lectores de pantalla, control por mirada, síntesis de voz, dispositivos adaptados). El alumnado necesita ver y tocar los dispositivos, no solo escuchar una charla.</li>
+<li><strong>Permiso de Jefatura</strong> para la visita externa y, si procede, para alterar el horario de la sesión.</li>
+<li><strong>Coordinación con las tutoras</strong> para que la actividad sea de ciclo (5.º y 6.º juntos o en rotación).</li>
+</ul>
+</div>
+
+<div class="action-card">
+<h4>Calendario de gestión</h4>
+<p><span class="date">Octubre 2026:</span> Identificar la asociación. Contactar y proponer la visita. Acordar fecha, duración (50 min) y formato.</p>
+<p><span class="date">Noviembre 2026 (1.ª quincena):</span> Confirmación definitiva con Jefatura. Comunicación a las familias por Classroom.</p>
+<p><span class="date">Noviembre 2026 (2.ª quincena):</span> Preparar dossier de casos de IA e inclusión (material de S23) para trabajarlo antes o después de la visita.</p>
+<p><span class="date">3 de diciembre 2026:</span> Visita de la asociación.</p>
+</div>
+
+<div class="teacher-note">
+<div class="note-header">💡 Nota docente</div>
+<p>Si la asociación no puede venir el 3 de diciembre exacto, la semana anterior o posterior funciona igual: lo relevante es la vinculación con la efeméride, no el día exacto. Si no se consigue asociación, la sesión S23 se da en su ubicación original del T3 con el dossier de casos, sin visita externa.</p>
+</div>
+</div>
+<div class="footer">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · CC BY-NC-SA 4.0</div>
+</div>
+
+<!-- SCRATCH -->
+<div class="screen" id="scratch">
+<div class="top-nav">
+<button class="nav-btn home" onclick="goTo('menu')">🏠</button>
+<button class="nav-btn" onclick="goTo('menu')">← Volver</button>
+<span class="nav-title">Scratch — Experto externo</span>
+</div>
+<div class="content">
+<div class="section-title">Demostración presencial de Scratch en el centro</div>
+<p class="section-subtitle">Para las sesiones S18–S19 (Scratch + IA), se propone invitar a un experto externo en Scratch que haga una demostración presencial en el centro.</p>
+
+<div class="block">
+<h3>Vía recomendada: CEP de Sevilla → Programamos</h3>
+<p>La organización <strong>Programamos</strong> (programamos.es) ha impartido cursos de Scratch con el CEP de Sevilla en 2022 y 2024. El responsable visible es un ingeniero informático vinculado al IES Polígono Sur de Sevilla. Han organizado Scratch Day en Sevilla.</p>
+<p>No conviene contactar a Programamos directamente sin contexto institucional. La vía más eficaz es pedir al CEP de Sevilla que facilite el contacto o que articule la visita como actividad de formación, lo que además da cobertura institucional y puede contar para certificación.</p>
+</div>
+
+<div class="action-card">
+<h4>Calendario de gestión</h4>
+<p><span class="date">Septiembre 2026 (2.ª–3.ª semana):</span> Contactar con el CEP de Sevilla (blog.cepsevilla.es). Explicar el proyecto y solicitar un experto en Scratch que pueda visitar el centro en enero.</p>
+<p><span class="date">Octubre–noviembre 2026:</span> Confirmar fecha y formato de la visita con el CEP y con Jefatura.</p>
+<p><span class="date">Enero 2027 (semana de S18):</span> Visita del experto. Puede coincidir con S18 (inicio del mini-proyecto Scratch + IA) o ser una sesión especial previa.</p>
+</div>
+
+<div class="info-bar">
+<span class="info-icon">💡</span>
+<div class="info-text"><strong>Contacto alternativo directo:</strong> si el CEP no puede gestionarlo, Programamos tiene formulario de contacto en programamos.es. También se puede explorar la comunidad ScratchEd o educadores locales vinculados al MIT Media Lab.</div>
+</div>
+</div>
+<div class="footer">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · CC BY-NC-SA 4.0</div>
+</div>
+
+<!-- LENGUA -->
+<div class="screen" id="lengua">
+<div class="top-nav">
+<button class="nav-btn home" onclick="goTo('menu')">🏠</button>
+<button class="nav-btn" onclick="goTo('menu')">← Volver</button>
+<span class="nav-title">Lengua — Ted Hughes</span>
+</div>
+<div class="content">
+<div class="section-title">Actividad interdisciplinar con Lengua Castellana</div>
+<p class="section-subtitle">Antes de la FT de T3 (Aprende con el cine: <em>El Gigante de Hierro</em>), se propone una actividad conjunta con las tutoras de 5.º y 6.º de Lengua Castellana trabajando el libro original: <em>El hombre de hierro</em> (Ted Hughes, 1968).</p>
+
+<div class="block">
+<h3>Por qué funciona</h3>
+<p>El libro tiene un nivel de lectura abordable en tercer ciclo y da juego para trabajar contenidos de Lengua (narrador, descripción de personajes no humanos, estructura narrativa) conectados con el eje del proyecto (la relación entre tecnología y personas). La pregunta «¿qué significa ser algo que no es humano?» une las dos áreas de forma natural.</p>
+<p>La película <em>El Gigante de Hierro</em> (1999) es una adaptación libre del libro. Trabajar ambos permite comparar textos y versiones, que es un saber básico de Lengua en tercer ciclo.</p>
+</div>
+
+<div class="action-card">
+<h4>Calendario de gestión</h4>
+<p><span class="date">Septiembre 2026 (1.ª–2.ª semana):</span> Proponer la actividad a las tutoras de 5.º y 6.º antes de que cierren sus programaciones de aula. Si se presenta como «una actividad conjunta que ya tiene material preparado», reduce la resistencia.</p>
+<p><span class="date">Abril–mayo 2027:</span> Ejecutar la actividad (2–3 sesiones de Lengua) antes de la FT de El Gigante de Hierro.</p>
+</div>
+
+<div class="teacher-note">
+<div class="note-header">💡 Nota docente</div>
+<p>La coordinación con las tutoras es el único cuello de botella. El contenido de la actividad se puede preparar sin ellas, pero si no se acuerda en septiembre, en abril no habrá hueco en su programación. Proponer temprano, no esperar.</p>
+</div>
+</div>
+<div class="footer">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · CC BY-NC-SA 4.0</div>
+</div>
+
+<!-- PODCAST -->
+<div class="screen" id="podcast">
+<div class="top-nav">
+<button class="nav-btn home" onclick="goTo('menu')">🏠</button>
+<button class="nav-btn" onclick="goTo('menu')">← Volver</button>
+<span class="nav-title">Podcast — Difusión</span>
+</div>
+<div class="content">
+<div class="section-title">Documentación en el podcast IA y Educación</div>
+<p class="section-subtitle">El proyecto IA en primarIA es una experiencia real de aula, no solo un diseño teórico. Documentarlo en el podcast a medida que avanza tiene un valor doble: para la comunidad educativa que escucha, y para el propio proyecto como registro reflexivo.</p>
+
+<div class="block">
+<h3>Momentos naturales para grabar</h3>
+<ul>
+<li><strong>Inicio de curso:</strong> Episodio de presentación del proyecto y del cuaderno de anexos. Qué se va a hacer, por qué, con qué herramientas.</li>
+<li><strong>Final del T1:</strong> Primeras impresiones reales. Qué ha funcionado de lo unplugged. Cómo han reaccionado las familias a la sesión F1.</li>
+<li><strong>Final del T2:</strong> El trimestre técnico. Teachable Machine, School.ai, Scratch en el aula real. Errores, sorpresas, ajustes.</li>
+<li><strong>Feria de la Ciencia (si se participa):</strong> La experiencia del stand. Cómo actuó el alumnado como divulgador.</li>
+<li><strong>Final de curso:</strong> Balance del primer año de implantación. Qué cambiaría, qué se mantiene, qué propone para el segundo año.</li>
+</ul>
+</div>
+
+<div class="teacher-note">
+<div class="note-header">💡 Nota</div>
+<p>No tiene fecha límite ni gestión con terceros. Es la propuesta más flexible del anexo y la que menos logística necesita. Pero los episodios más valiosos son los que se graban cerca de la experiencia, no los que se reconstruyen de memoria en junio.</p>
+</div>
+</div>
+<div class="footer">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · CC BY-NC-SA 4.0</div>
+</div>
+
+<script>
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const t=document.getElementById(id);if(t){t.classList.add('active');window.scrollTo(0,0)}}
+</script>
+</body>
+</html>
